@@ -22,9 +22,16 @@ export class TestScene extends Phaser.Scene
         this.inputManager = new InputManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
+        this.setCollisions();
     }
 
     createPools() {
         this.bombs = this.physics.add.group();
+        this.explosions = this.physics.add.group();
+    }
+
+    setCollisions() {
+        this.physics.add.collider(this.player, this.bombs);
+        this.physics.add.overlap(this.player, this.explosions, function(player, explosion) { player.damage(); });
     }
 }

@@ -1,4 +1,5 @@
-import { BOMB } from "../../core/constants.js";
+import { GAME_SIZE } from "../../core/constants.js";
+import { Explosion } from "./Explosion.js";
 
 
 export class Bomb extends Phaser.Physics.Arcade.Sprite {
@@ -8,6 +9,7 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
      * @param {number} _posY
      * @param {string} _texture
      * @param {number} _duration
+     * @param {number} _radius
      */
 
     constructor(_scene, _posX, _posY, _texture) {
@@ -15,21 +17,57 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
         this._scene = _scene;
         _scene.add.existing(this);
         _scene.physics.add.existing(this);
+        this.body.pushable = false;
     }
 
-    preload() {}
-    create() {}
+    init(_duration, _radius) {
+        this.timeline = this._scene.add.timeline({
+            at: _duration,
+            run: () => { this.explode(); }
+        });
+        this.timeline.play();
+        this._radius = _radius;
+    }
 
-    preUpdate(time, delta) {
-        super.preUpdate(time, delta);
-        this._duration -= delta;
-        if(this._duration <= 0) {
-            //Explode
-            this.disableBody(true, true);
+    explode() {
+        
+        //Center explosion
+        var explosion = this.getExplosion();
+        explosion.enableBody(true, this.x, this.y, true, true);
+        explosion.init();
+
+        for(var i = 0; i < this._radius; ++i) {
+            //Right
+            var explosion = this.getExplosion();
+            explosion.enableBody(true, this.x + GAME_SIZE.TILE * (i + 1), this.y, true, true);
+            explosion.init();
+
+            //Left
+            var explosion = this.getExplosion();
+            explosion.enableBody(true, this.x - GAME_SIZE.TILE * (i + 1), this.y, true, true);
+            explosion.init();
+
+            //Up
+            var explosion = this.getExplosion();
+            explosion.enableBody(true, this.x, this.y - GAME_SIZE.TILE * (i + 1), true, true);
+            explosion.init();
+
+            //Down
+            var explosion = this.getExplosion();
+            explosion.enableBody(true, this.x, this.y + GAME_SIZE.TILE * (i + 1), true, true);
+            explosion.init();
         }
+
+        this.disableBody(true, true);
     }
 
-    setDuration(duration) {
-        this._duration = duration;
-    } 
+    getExplosion() {
+        var explosion = this._scene.explosions.getFirst(false);
+        if(!explosion) {
+            explosion = new Explosion(this._scene, this.x, this.y);
+            this._scene.explosions.add(explosion);
+        }
+        
+        return explosion;
+    }
 }
