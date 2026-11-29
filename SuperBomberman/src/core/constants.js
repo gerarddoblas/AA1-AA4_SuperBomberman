@@ -32,7 +32,8 @@ export const BOMB =
 
 export const SCORE = 
 {
-    FIRE_UP: 200
+    FIRE_UP: 200,
+    BOMB_UP: 10
 };
 
 export const LEVEL_SIZE = 
