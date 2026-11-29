@@ -2,6 +2,7 @@ import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
 import { Player } from "../entities/Player.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
+import { ScoreManager } from "../managers/ScoreManager.js";
 
 export class TestScene extends Phaser.Scene
 {
@@ -24,6 +25,7 @@ export class TestScene extends Phaser.Scene
 
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
+        this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
         this.setCollisions();
