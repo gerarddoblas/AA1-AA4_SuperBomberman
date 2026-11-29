@@ -1,4 +1,4 @@
-import { LEVEL_SIZE, HERO } from "../core/constants.js";
+import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
 
 export class Level1 extends Phaser.Scene
 {
@@ -83,12 +83,12 @@ export class Level1 extends Phaser.Scene
     { //Actualiza assets en pantalla
         if(this.cursors.left.isDown)
         { //ME MUEVO A LA IZQUIERDA
-            this.hero.body.setVelocityX(-HERO.SPEED); // ← negativo a la izquierda    
+            this.hero.body.setVelocityX(-PLAYER.SPEED); // ← negativo a la izquierda    
             this.hero.setFlipX(true);   
         }else
         if(this.cursors.right.isDown)
         { //ME MUEVO A LA DERECHA
-            this.hero.body.setVelocityX(HERO.SPEED); 
+            this.hero.body.setVelocityX(PLAYER.SPEED); 
             this.hero.setFlipX(false); 
         }else
         {
@@ -100,7 +100,7 @@ export class Level1 extends Phaser.Scene
            && this.hero.body.onFloor()
            && Phaser.Input.Keyboard.DownDuration(this.cursors.space,250))
         {
-            this.hero.body.setVelocityY(HERO.JUMP_FORCE);    
+            this.hero.body.setVelocityY(PLAYER.JUMP_FORCE);    
         }
     }
 }
