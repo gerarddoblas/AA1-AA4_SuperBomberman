@@ -8,18 +8,23 @@ export class TestScene extends Phaser.Scene
     {
         super({key:'Test'});
     }
-
+    
     preload()
     {
         this.cameras.main.setBackgroundColor('#F00');
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','hero.png',
-        {frameWidth:32,frameHeight:32});
-    }
-
+            {frameWidth:32,frameHeight:32});
+        }
+        
     create() {
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
+        this.createPools();
+    }
+
+    createPools() {
+        this.bombs = this.physics.add.group();
     }
 }
