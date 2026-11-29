@@ -23,7 +23,16 @@ export const BOMB =
 {
     COOLDOWN: 500,
     DURATION: 1000,
-    EXPLOSION_LIFE: 1000
+    EXPLOSION_LIFE: 1000,
+    RADIUS: {
+        DEFAULT: 1,
+        MAX: 10
+    }
+};
+
+export const SCORE = 
+{
+    FIRE_UP: 200
 };
 
 export const LEVEL_SIZE = 
