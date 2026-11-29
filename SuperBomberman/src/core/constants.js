@@ -6,15 +6,15 @@
 
 export const GAME_SIZE = 
 {
-    WIDTH: 960,
-    HEIGHT: 540
+    WIDTH: 512,
+    HEIGHT: 448
 };
 
-export const HERO = 
+export const PLAYER = 
 {
     SPEED: 200,
     JUMP_FORCE: -450,
-    MAX_LIVES: 7
+    MAX_LIVES: 5
 };
 
 export const LEVEL_SIZE = 
@@ -26,7 +26,7 @@ export const LEVEL_SIZE =
 export const PHYSICS = 
 {
     TYPE:'arcade',
-    GRAVITY: 1000,
+    GRAVITY: 0,
     DEBUG: true
 };
 
