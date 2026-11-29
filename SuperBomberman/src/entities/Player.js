@@ -1,4 +1,5 @@
-import { PLAYER } from "../core/constants.js";
+import { BOMB, PLAYER } from "../core/constants.js";
+import { Bomb } from "./bombs/Bomb.js";
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
     /**
@@ -8,6 +9,10 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
      * @param {number} _posY
      * @param {string} _texture
      * @param {number} _lives
+     * @param {boolean} _isInvincible
+     * @param {any} _invincibilityCooldown
+     * @param {number} _canPlaceBomb
+     * @param {any} _bombCooldown
      */
 
     constructor(_scene, _posX, _posY, _texture) {
@@ -18,14 +23,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         this.body.setCollideWorldBounds(true);
 
         this._lives = PLAYER.MAX_LIVES;
-        this._scene.inputManager.controls.placeBomb.on("down", this.placeBomb);
-    }
+        this._isInvincible = false;
+        this._invincibilityCooldown = this._scene.add.timeline({
+            at: PLAYER.INVINCIBILITY_COOLDOWN,
+            run: () => { this._isInvincible = false; }
+        });
 
-    preload() {
-
-    }
-    create() {
-
+        this._scene.inputManager.controls.placeBomb.on("down", this.placeBomb, this);
+        this._canPlaceBomb = true;
+        this._bombCooldown = this._scene.add.timeline({
+            at: BOMB.COOLDOWN,
+            run: () => { this._canPlaceBomb = true; }
+        })
     }
 
     preUpdate(time, delta) {
@@ -36,6 +45,30 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         var movement = this._scene.inputManager.getMove();
         this.body.velocity.x += PLAYER.SPEED * movement.x;
         this.body.velocity.y += PLAYER.SPEED * movement.y;
+        if (this.body.velocity.x < 0) {
+            this.setFlipX(false);   
+            this.anims.play('run_hero',true); 
+        }
+        else if (this.body.velocity.x > 0){
+            this.setFlipX(true);   
+            this.anims.play('run_hero',true); 
+        }
+        else if (this.body.velocity.y > 0)
+            this.anims.play('run_hero_down',true); 
+        else if (this.body.velocity.y < 0)
+            this.anims.play('run_hero_up',true); 
+        else 
+            this.anims.stop().setFrame(4);
+    }
+
+    damage(amount = 1) {
+        if(this._isInvincible) return;
+
+        this._lives -= amount;
+        console.log("ow");
+
+        this._isInvincible = true;
+        this._invincibilityCooldown.play();
     }
 
     isDead()
@@ -44,6 +77,19 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     placeBomb() {
-        console.log("place");
+        if(!this._canPlaceBomb) return;
+        
+        var bomb = this._scene.bombs.getFirst(false);
+        if(!bomb) {
+            bomb = new Bomb(this._scene, this.x, this.y, 'bomb');
+            this._scene.bombs.add(bomb);
+        } else {
+            bomb.enableBody(true, this.x, this.y, true, true);
+        }
+        
+        this._canPlaceBomb = false;
+        bomb.init(BOMB.DURATION, 1);
+
+        this._bombCooldown.play();
     }
 }

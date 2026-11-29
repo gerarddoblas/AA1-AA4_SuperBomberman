@@ -7,20 +7,29 @@
 export const GAME_SIZE = 
 {
     WIDTH: 512,
-    HEIGHT: 448
+    HEIGHT: 448,
+    TILE: 32
 };
 
 export const PLAYER = 
 {
     SPEED: 200,
     JUMP_FORCE: -450,
-    MAX_LIVES: 5
+    MAX_LIVES: 5,
+    INVINCIBILITY_COOLDOWN: 1000
+};
+
+export const BOMB = 
+{
+    COOLDOWN: 500,
+    DURATION: 1000,
+    EXPLOSION_LIFE: 1000
 };
 
 export const LEVEL_SIZE = 
 {
-    LEVEL1_WIDTH: 1280,  // 40 * 32
-    LEVEL1_HEIGHT: 800   // 25 * 32
+    LEVEL1_WIDTH: 512,  // 40 * 32
+    LEVEL1_HEIGHT: 448   // 25 * 32
 };
 
 export const PHYSICS = 
@@ -37,7 +46,7 @@ export const RENDER =
 
 export const SCALE = 
 {
-    MODE: 'FIT',                // Phaser.Scale.FIT (responsive)
+    MODE: 'NONE',                // Phaser.Scale.FIT (responsive)
     AUTO_CENTER: 'CENTER_BOTH', // Phaser.Scale.CENTER_BOTH
-    ZOOM: 2                     //Para pixelart: escala lógica x2 sin deformar
+    ZOOM: 1                     //Para pixelart: escala lógica x2 sin deformar
 }
