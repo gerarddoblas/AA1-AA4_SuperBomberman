@@ -11,8 +11,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
      * @param {number} _lives
      * @param {boolean} _isInvincible
      * @param {any} _invincibilityCooldown
-     * @param {number} _canPlaceBomb
-     * @param {any} _bombCooldown
+     * @param {number} _bombCount
      * @param {number} _bombRadius
      */
 
@@ -31,11 +30,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         });
 
         this._scene.inputManager.controls.placeBomb.on("down", this.placeBomb, this);
-        this._canPlaceBomb = true;
-        this._bombCooldown = this._scene.add.timeline({
-            at: BOMB.COOLDOWN,
-            run: () => { this._canPlaceBomb = true; }
-        })
+        this._bombCount = 1;
         this._bombRadius = BOMB.RADIUS.DEFAULT;
     }
 
@@ -66,7 +61,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     placeBomb() {
-        if(!this._canPlaceBomb) return;
+        if(this._bombCount <= this._scene.bombs.countActive()) return;
         
         var bomb = this._scene.bombs.getFirst(false);
         if(!bomb) {
@@ -76,10 +71,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
             bomb.enableBody(true, this.x, this.y, true, true);
         }
         
-        this._canPlaceBomb = false;
         bomb.init(BOMB.DURATION, Math.min(this._bombRadius, BOMB.RADIUS.MAX));
-
-        this._bombCooldown.play();
     }
 
     setAnimation(movement) {
