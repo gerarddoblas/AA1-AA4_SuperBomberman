@@ -45,20 +45,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         var movement = this._scene.inputManager.getMove();
         this.body.velocity.x += PLAYER.SPEED * movement.x;
         this.body.velocity.y += PLAYER.SPEED * movement.y;
-        if (this.body.velocity.x < 0) {
-            this.setFlipX(false);   
-            this.anims.play('run_hero',true); 
-        }
-        else if (this.body.velocity.x > 0){
-            this.setFlipX(true);   
-            this.anims.play('run_hero',true); 
-        }
-        else if (this.body.velocity.y > 0)
-            this.anims.play('run_hero_down',true); 
-        else if (this.body.velocity.y < 0)
-            this.anims.play('run_hero_up',true); 
-        else 
-            this.anims.stop().setFrame(4);
+        this.setAnimation(movement);
     }
 
     damage(amount = 1) {
@@ -91,5 +78,15 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         bomb.init(BOMB.DURATION, 1);
 
         this._bombCooldown.play();
+    }
+
+    setAnimation(movement) {
+        if(movement.x != 0.0) {
+            this.setFlipX(movement.x > 0);
+            this.anims.play('run_hero', true);
+        }
+        if(movement.y > 0) this.anims.play('run_hero_down', true);
+        if(movement.y < 0) this.anims.play('run_hero_up', true);
+        if(movement.x == 0 && movement.y == 0) this.anims.stop().setFrame(4);
     }
 }
