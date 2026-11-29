@@ -17,6 +17,12 @@ export const PLAYER =
     MAX_LIVES: 5
 };
 
+export const BOMB = 
+{
+    COOLDOWN: 3000,
+    DURATION: 1000
+};
+
 export const LEVEL_SIZE = 
 {
     LEVEL1_WIDTH: 1280,  // 40 * 32

@@ -1,4 +1,5 @@
-import { PLAYER } from "../core/constants.js";
+import { BOMB, PLAYER } from "../core/constants.js";
+import { Bomb } from "./bombs/Bomb.js";
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
     /**
@@ -8,6 +9,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
      * @param {number} _posY
      * @param {string} _texture
      * @param {number} _lives
+     * @param {number} _bombCooldown
      */
 
     constructor(_scene, _posX, _posY, _texture) {
@@ -18,7 +20,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         this.body.setCollideWorldBounds(true);
 
         this._lives = PLAYER.MAX_LIVES;
-        this._scene.inputManager.controls.placeBomb.on("down", this.placeBomb);
+
+        this._scene.inputManager.controls.placeBomb.on("down", this.placeBomb, this);
+        this._bombCooldown = 0;
     }
 
     preload() {
@@ -30,6 +34,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
     preUpdate(time, delta) {
         super.preUpdate(time, delta);
+
+        if(this._bombCooldown > 0) this._bombCooldown -= delta;
 
         this.body.setVelocity(0);
 
@@ -44,6 +50,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     placeBomb() {
-        console.log("place");
+        if(this._bombCooldown > 0) return;
+
+        var bomb = this._scene.bombs.getFirst(false);
+        if(!bomb) {
+            bomb = new Bomb(this._scene, this.x, this.y, 'bomb');
+            this._scene.bombs.add(bomb);
+        } else {
+            bomb.enableBody(true, this.x, this.y, true, true);
+        }
+
+        bomb.setDuration(BOMB.DURATION);
+
+        this._bombCooldown = BOMB.COOLDOWN;
     }
 }
