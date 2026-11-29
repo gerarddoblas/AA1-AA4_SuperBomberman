@@ -1,5 +1,6 @@
 import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
 import { Player } from "../entities/Player.js";
+import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
@@ -30,7 +31,7 @@ export class TestScene extends Phaser.Scene
         this.createPools();
         this.setCollisions();
 
-        this.powerUps.add(new FireUp(this, 200, 200, 'fireup'));
+        this.powerUps.add(new BombUp(this, 200, 200, 'bombup'));
     }
 
     createPools() {
