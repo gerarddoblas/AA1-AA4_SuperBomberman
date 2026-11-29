@@ -1,5 +1,6 @@
 import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
 import { Player } from "../entities/Player.js";
+import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
 
 export class TestScene extends Phaser.Scene
@@ -26,16 +27,20 @@ export class TestScene extends Phaser.Scene
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
         this.setCollisions();
+
+        this.powerUps.add(new FireUp(this, 200, 200, 'fireup'));
     }
 
     createPools() {
         this.bombs = this.physics.add.group();
         this.explosions = this.physics.add.group();
+        this.powerUps = this.physics.add.group();
     }
 
     setCollisions() {
         this.physics.add.collider(this.player, this.bombs);
         this.physics.add.overlap(this.player, this.explosions, function(player, explosion) { player.damage(); });
+        this.physics.add.overlap(this.player, this.powerUps, function(player, powerUp) { powerUp.onPickUp(); });
     }
 
     loadAnimations(){
