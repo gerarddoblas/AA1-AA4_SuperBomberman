@@ -19,10 +19,14 @@ export class InputManager extends Manager {
 
     getMove() {
         var axes = { x: 0, y: 0 };
+
         if(this._scene.cursors.right.isDown) axes.x += 1;
         if(this._scene.cursors.left.isDown) axes.x -= 1;
         if(this._scene.cursors.down.isDown) axes.y += 1;
         if(this._scene.cursors.up.isDown) axes.y -= 1;
+
+        if(axes.y != 0) axes.x = 0; //Preferential treatment to vertical
+
         return axes;
     }
 }

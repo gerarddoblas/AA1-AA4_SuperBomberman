@@ -1,6 +1,8 @@
 import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
 import { Player } from "../entities/Player.js";
+import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
+import { ScoreManager } from "../managers/ScoreManager.js";
 
 export class TestScene extends Phaser.Scene
 {
@@ -13,25 +15,65 @@ export class TestScene extends Phaser.Scene
     {
         this.cameras.main.setBackgroundColor('#F00');
         this.load.setPath('assets/sprites/spritesheets');
-        this.load.spritesheet('hero','hero.png',
-            {frameWidth:32,frameHeight:32});
+        this.load.spritesheet('hero','Bomberman.png',
+            {frameWidth:16,frameHeight:26});
         }
         
     create() {
+
+        this.loadAnimations();
+
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
+        this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
         this.setCollisions();
+
+        this.powerUps.add(new FireUp(this, 200, 200, 'fireup'));
     }
 
     createPools() {
         this.bombs = this.physics.add.group();
         this.explosions = this.physics.add.group();
+        this.powerUps = this.physics.add.group();
     }
 
     setCollisions() {
         this.physics.add.collider(this.player, this.bombs);
         this.physics.add.overlap(this.player, this.explosions, function(player, explosion) { player.damage(); });
+        this.physics.add.overlap(this.player, this.powerUps, function(player, powerUp) { powerUp.onPickUp(); });
+    }
+
+    loadAnimations(){
+        this.anims.create(
+            {
+                key: 'run_hero',
+                frames:this.anims.generateFrameNumbers('hero', 
+                {start:0, end: 2}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'run_hero_down',
+                frames:this.anims.generateFrameNumbers('hero', 
+                {start:3, end: 5}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'run_hero_up',
+                frames:this.anims.generateFrameNumbers('hero', 
+                {start:6, end: 8}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
     }
 }

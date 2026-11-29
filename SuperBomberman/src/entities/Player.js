@@ -13,6 +13,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
      * @param {any} _invincibilityCooldown
      * @param {number} _canPlaceBomb
      * @param {any} _bombCooldown
+     * @param {number} _bombRadius
      */
 
     constructor(_scene, _posX, _posY, _texture) {
@@ -35,6 +36,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
             at: BOMB.COOLDOWN,
             run: () => { this._canPlaceBomb = true; }
         })
+        this._bombRadius = BOMB.RADIUS.DEFAULT;
     }
 
     preUpdate(time, delta) {
@@ -45,6 +47,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         var movement = this._scene.inputManager.getMove();
         this.body.velocity.x += PLAYER.SPEED * movement.x;
         this.body.velocity.y += PLAYER.SPEED * movement.y;
+        this.setAnimation(movement);
     }
 
     damage(amount = 1) {
@@ -74,8 +77,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         }
         
         this._canPlaceBomb = false;
-        bomb.init(BOMB.DURATION, 1);
+        bomb.init(BOMB.DURATION, Math.min(this._bombRadius, BOMB.RADIUS.MAX));
 
         this._bombCooldown.play();
+    }
+
+    setAnimation(movement) {
+        if(movement.x != 0.0) {
+            this.setFlipX(movement.x > 0);
+            this.anims.play('run_hero', true);
+        }
+        if(movement.y > 0) this.anims.play('run_hero_down', true);
+        if(movement.y < 0) this.anims.play('run_hero_up', true);
+        if(movement.x == 0 && movement.y == 0) this.anims.stop().setFrame(4);
     }
 }
