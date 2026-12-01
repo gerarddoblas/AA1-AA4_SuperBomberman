@@ -25,11 +25,18 @@ export class TestScene extends Phaser.Scene
 
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
+
+            
+        this.load.setPath('assets/sounds');
+        this.load.audio('walk', 'Walking2.wav');
+
     }
         
     create() {
 
         this.loadAnimations();
+    
+        this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
 
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
