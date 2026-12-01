@@ -1,4 +1,5 @@
 import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
+import { Bomb } from "../entities/bombs/Bomb.js";
 import { Player } from "../entities/Player.js";
 import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
@@ -21,6 +22,9 @@ export class TestScene extends Phaser.Scene
         
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('bomb','bomb.png',
+            {frameWidth:16,frameHeight:16});
     }
         
     create() {
@@ -35,6 +39,8 @@ export class TestScene extends Phaser.Scene
         this.setCollisions();
 
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
+
+        this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
     }
 
     createPools() {
@@ -86,6 +92,16 @@ export class TestScene extends Phaser.Scene
                 frames:this.anims.generateFrameNumbers('items', 
                 {frames: [0, 8]}),
                 frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'bomb_boggling',
+                frames:this.anims.generateFrameNumbers('bomb', 
+                {start: 0, end: 3}),
+                frameRate: 2,
                 yoyo: true,
                 repeat: -1
             });

@@ -18,6 +18,8 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
         _scene.add.existing(this);
         _scene.physics.add.existing(this);
         this.body.pushable = false;
+
+        this.anims.play('bomb_boggling', true);
     }
 
     init(_duration, _radius) {
