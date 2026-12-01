@@ -18,7 +18,10 @@ export class TestScene extends Phaser.Scene
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
             {frameWidth:16,frameHeight:26});
-        }
+        
+        this.load.spritesheet('items','items.png',
+            {frameWidth:16,frameHeight:16});
+    }
         
     create() {
 
@@ -31,7 +34,7 @@ export class TestScene extends Phaser.Scene
         this.createPools();
         this.setCollisions();
 
-        this.powerUps.add(new BombUp(this, 200, 200, 'bombup'));
+        this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
     }
 
     createPools() {
@@ -72,6 +75,16 @@ export class TestScene extends Phaser.Scene
                 key: 'run_hero_up',
                 frames:this.anims.generateFrameNumbers('hero', 
                 {start:6, end: 8}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_bombUp',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [0, 8]}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
