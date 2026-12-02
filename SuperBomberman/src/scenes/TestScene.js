@@ -31,6 +31,9 @@ export class TestScene extends Phaser.Scene
         this.load.audio('walk', 'Walking2.wav');
         this.load.audio('itemPickup', 'ItemGet.wav');
 
+
+        this.load.setPath('assets/music');
+        this.load.audio('musicOne', 'world1.mp3');
     }
         
     create() {
@@ -51,6 +54,9 @@ export class TestScene extends Phaser.Scene
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
 
         this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
+
+        this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
+        this.levelMusic.play();
     }
 
     createPools() {
