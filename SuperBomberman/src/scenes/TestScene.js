@@ -47,6 +47,7 @@ export class TestScene extends Phaser.Scene
         this.createPools();
         this.setCollisions();
 
+        this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
 
         this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
@@ -100,6 +101,16 @@ export class TestScene extends Phaser.Scene
                 key: 'item_bombUp',
                 frames:this.anims.generateFrameNumbers('items', 
                 {frames: [0, 8]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'item_fireUp',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [1, 9]}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
