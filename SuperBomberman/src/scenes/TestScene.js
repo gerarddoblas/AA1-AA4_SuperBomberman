@@ -29,6 +29,7 @@ export class TestScene extends Phaser.Scene
             
         this.load.setPath('assets/sounds');
         this.load.audio('walk', 'Walking2.wav');
+        this.load.audio('itemPickup', 'ItemGet.wav');
 
     }
         
@@ -37,6 +38,7 @@ export class TestScene extends Phaser.Scene
         this.loadAnimations();
     
         this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
+        this.itemSound = this.sound.add('itemPickup', {volume: 1, loop: false});
 
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
