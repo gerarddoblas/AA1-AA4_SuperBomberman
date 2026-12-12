@@ -4,6 +4,7 @@ import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
+import { Enemy } from "../entities/enemies/Enemy.js";
 
 export class TestScene extends Phaser.Scene
 {
@@ -32,18 +33,21 @@ export class TestScene extends Phaser.Scene
         this.setCollisions();
 
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup'));
+        this.enemies.add(new Enemy(this, 300, 300, 'hero'));
     }
 
     createPools() {
         this.bombs = this.physics.add.group();
         this.explosions = this.physics.add.group();
         this.powerUps = this.physics.add.group();
+        this.enemies = this.physics.add.group({ collideWorldBounds: true });
     }
 
     setCollisions() {
         this.physics.add.collider(this.player, this.bombs);
         this.physics.add.overlap(this.player, this.explosions, function(player, explosion) { player.damage(); });
         this.physics.add.overlap(this.player, this.powerUps, function(player, powerUp) { powerUp.onPickUp(); });
+        this.physics.add.collider(this.player, this.enemies, function(player, enemy) { enemy.onCollision(); });
     }
 
     loadAnimations(){
