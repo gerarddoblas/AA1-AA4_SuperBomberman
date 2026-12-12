@@ -4,6 +4,7 @@ import { Player } from "../entities/Player.js";
 import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
+import { MapManager } from "../managers/MapManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
 
 export class TestScene extends Phaser.Scene
@@ -12,10 +13,13 @@ export class TestScene extends Phaser.Scene
     {
         super({key:'Test'});
     }
-    
+
     preload()
     {
+        //Camera
         this.cameras.main.setBackgroundColor('#F00');
+
+        //Sprites
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
             {frameWidth:16,frameHeight:26});
@@ -26,28 +30,31 @@ export class TestScene extends Phaser.Scene
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
 
-            
+        //Sounds
         this.load.setPath('assets/sounds');
         this.load.audio('walk', 'Walking2.wav');
         this.load.audio('itemPickup', 'ItemGet.wav');
 
-
+        //Music
         this.load.setPath('assets/music');
         this.load.audio('musicOne', 'world1.mp3');
-    }
-        
-    create() {
 
-        this.loadAnimations();
+    }
     
+    create() {
+        
+        this.loadAnimations();
+        
         this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
         this.itemSound = this.sound.add('itemPickup', {volume: 1, loop: false});
-
+        
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
         this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
+        this.mapManager = new MapManager(this, 0, 0);
+        
         this.setCollisions();
 
         this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
