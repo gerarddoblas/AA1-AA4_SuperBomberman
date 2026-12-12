@@ -53,7 +53,7 @@ export class TestScene extends Phaser.Scene
         this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
 
-        this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
+        //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
 
         this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
         this.levelMusic.play();

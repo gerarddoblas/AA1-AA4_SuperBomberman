@@ -59,4 +59,13 @@ export const SCALE =
     MODE: 'NONE',                // Phaser.Scale.FIT (responsive)
     AUTO_CENTER: 'CENTER_BOTH', // Phaser.Scale.CENTER_BOTH
     ZOOM: 1                     //Para pixelart: escala lógica x2 sin deformar
-}
+};
+
+export const DIRECTION = 
+{
+    //Counter-clockwise
+    RIGHT: {x: 1, y: 0, angle: 0},
+    UP: {x: 0, y: -1, angle: 90},
+    LEFT: {x: -1, y: 0, angle: 180},
+    DOWN: {x: 0, y: 1, angle: 270}
+};
