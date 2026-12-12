@@ -25,11 +25,23 @@ export class TestScene extends Phaser.Scene
 
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
+
+            
+        this.load.setPath('assets/sounds');
+        this.load.audio('walk', 'Walking2.wav');
+        this.load.audio('itemPickup', 'ItemGet.wav');
+
+
+        this.load.setPath('assets/music');
+        this.load.audio('musicOne', 'world1.mp3');
     }
         
     create() {
 
         this.loadAnimations();
+    
+        this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
+        this.itemSound = this.sound.add('itemPickup', {volume: 1, loop: false});
 
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
@@ -38,9 +50,13 @@ export class TestScene extends Phaser.Scene
         this.createPools();
         this.setCollisions();
 
+        this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
 
         this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
+
+        this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
+        this.levelMusic.play();
     }
 
     createPools() {
@@ -91,6 +107,16 @@ export class TestScene extends Phaser.Scene
                 key: 'item_bombUp',
                 frames:this.anims.generateFrameNumbers('items', 
                 {frames: [0, 8]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'item_fireUp',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [1, 9]}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
