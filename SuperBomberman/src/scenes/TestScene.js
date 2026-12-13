@@ -22,7 +22,7 @@ export class TestScene extends Phaser.Scene
         //Sprites
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
-            {frameWidth:16,frameHeight:26});
+            {frameWidth:16,frameHeight:24});
         
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
@@ -81,7 +81,7 @@ export class TestScene extends Phaser.Scene
     loadAnimations(){
         this.anims.create(
             {
-                key: 'run_hero',
+                key: 'run_hero_down',
                 frames:this.anims.generateFrameNumbers('hero', 
                 {start:0, end: 2}),
                 frameRate: 6,
@@ -91,9 +91,9 @@ export class TestScene extends Phaser.Scene
 
         this.anims.create(
             {
-                key: 'run_hero_down',
+                key: 'run_hero',
                 frames:this.anims.generateFrameNumbers('hero', 
-                {start:3, end: 5}),
+                {start:12, end: 14}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -103,7 +103,7 @@ export class TestScene extends Phaser.Scene
             {
                 key: 'run_hero_up',
                 frames:this.anims.generateFrameNumbers('hero', 
-                {start:6, end: 8}),
+                {start:24, end: 26}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
