@@ -96,7 +96,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         };
         if(movement.x == 0 && movement.y == 0) 
             {
-                this.anims.stop().setFrame(12)
+                this.anims.stop().setFrame(1)
                 if (this._scene.walkSound.isPlaying)
                     this._scene.walkSound.stop()
             };
