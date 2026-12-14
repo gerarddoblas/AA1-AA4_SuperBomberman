@@ -30,6 +30,9 @@ export class TestScene extends Phaser.Scene
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
 
+        this.load.spritesheet('denkyun','denkyun.png',
+            {frameWidth:16,frameHeight:16});
+
         //Sounds
         this.load.setPath('assets/sounds');
         this.load.audio('walk', 'Walking2.wav');
@@ -135,6 +138,17 @@ export class TestScene extends Phaser.Scene
                 frames:this.anims.generateFrameNumbers('bomb', 
                 {start: 0, end: 3}),
                 frameRate: 2,
+                yoyo: true,
+                repeat: -1
+            });
+        
+        this.anims.create(
+            {
+                key: 'denkyun_moving',
+                frames:this.anims.generateFrameNumbers('denkyun', 
+                {start: 0, end: 5}),
+                frameRate: 2,
+                spacing: 2,
                 yoyo: true,
                 repeat: -1
             });
