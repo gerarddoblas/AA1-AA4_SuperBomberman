@@ -1,4 +1,4 @@
-import { GAME_SIZE, DIRECTION } from "../../core/constants.js";
+import { GAME_SIZE, DIRECTION, BOMB } from "../../core/constants.js";
 import { Explosion } from "./Explosion.js";
 
 
@@ -32,15 +32,14 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
     }
 
     explode() {
-        
-        //Center explosion
+        //Center
         var explosion = this.getExplosion();
         explosion.enableBody(true, this.x, this.y, true, true);
-        explosion.init();
+        explosion.setType(BOMB.EXPLOSION.TYPE.CENTER).init();
 
         for (const [key, value] of Object.entries(DIRECTION)) {
-            for(var i = 0; i < this._radius; ++i) {
-                //Right
+            //Middle
+            for(var i = 0; i < this._radius - 1; ++i) {
                 var explosion = this.getExplosion();
                 explosion.enableBody(
                     true, 
@@ -48,8 +47,18 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
                     this.y + value.y * GAME_SIZE.TILE * (i + 1), 
                     true, true
                 ).angle = value.angle;
-                explosion.init();
+                explosion.setType(BOMB.EXPLOSION.TYPE.MIDDLE).init();
             }
+
+            //Tip
+            var explosion = this.getExplosion();
+            explosion.enableBody(
+                true, 
+                this.x + value.x * GAME_SIZE.TILE * this._radius, 
+                this.y + value.y * GAME_SIZE.TILE * this._radius, 
+                true, true
+            ).angle = value.angle;
+            explosion.setType(BOMB.EXPLOSION.TYPE.TIP).init();
         }
         
 

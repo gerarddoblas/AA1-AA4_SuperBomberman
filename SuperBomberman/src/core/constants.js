@@ -23,7 +23,14 @@ export const BOMB =
 {
     COOLDOWN: 500,
     DURATION: 1000,
-    EXPLOSION_LIFE: 1000,
+    EXPLOSION: {
+        LIFE: 1000,
+        TYPE: {
+            CENTER: 0,
+            MIDDLE: 1,
+            TIP: 2
+        }
+    },
     RADIUS: {
         DEFAULT: 1,
         MAX: 10
