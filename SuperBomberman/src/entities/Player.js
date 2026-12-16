@@ -79,7 +79,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     setAnimation(movement) {
         
         if(movement.x != 0.0) {
-            this.setFlipX(movement.x > 0);
+            this.setFlipX(movement.x < 0);
             this.anims.play('run_hero', true);
             if (!this._scene.walkSound.isPlaying)
                 this._scene.walkSound.play();
@@ -96,7 +96,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         };
         if(movement.x == 0 && movement.y == 0) 
             {
-                this.anims.stop().setFrame(4)
+                this.anims.stop().setFrame(1)
                 if (this._scene.walkSound.isPlaying)
                     this._scene.walkSound.stop()
             };
