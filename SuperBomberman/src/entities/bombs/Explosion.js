@@ -7,6 +7,7 @@ export class Explosion extends Phaser.Physics.Arcade.Sprite {
     * @param {number} _posY
     * @param {string} _texture
     * @param {number} _duration
+    * @param {number} _type
     */
 
     constructor(_scene, _posX, _posY, _texture = 'explosion') {
@@ -18,9 +19,30 @@ export class Explosion extends Phaser.Physics.Arcade.Sprite {
 
     init() {
         const timeline = this._scene.add.timeline({
-            at: BOMB.EXPLOSION_LIFE,
+            at: BOMB.EXPLOSION.LIFE,
             run: () => { this.disableBody(true, true); }
         });
         timeline.play();
+
+        //Play correct animation
+        switch(this._type) {
+            case BOMB.EXPLOSION.TYPE.CENTER:
+                //Center
+                break;
+            case BOMB.EXPLOSION.TYPE.MIDDLE:
+                //Middle
+                break;
+            case BOMB.EXPLOSION.TYPE.TIP:
+                //Tip
+                break;
+            default:
+                console.log("Invalid bomb animation!");
+                break;
+        }
+    }
+
+    setType(_type) { 
+        this._type = _type; 
+        return this; 
     }
 }

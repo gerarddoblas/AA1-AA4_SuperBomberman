@@ -30,6 +30,11 @@ export class TestScene extends Phaser.Scene
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
 
+        //Import explosion sprites and separate in 3 animations
+        //Center
+        //Middle
+        //Tip
+
         this.load.spritesheet('denkyun','denkyun.png',
             {frameWidth:16,frameHeight:16});
 
