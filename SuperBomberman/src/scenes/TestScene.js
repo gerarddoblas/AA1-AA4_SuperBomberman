@@ -44,6 +44,8 @@ export class TestScene extends Phaser.Scene
         this.load.setPath('assets/sounds');
         this.load.audio('walk', 'Walking2.wav');
         this.load.audio('itemPickup', 'ItemGet.wav');
+        this.load.audio('bombPlaced', 'PlaceBomb.wav');
+        this.load.audio('bombExplodes', 'BombExplodes.wav');
 
         //Music
         this.load.setPath('assets/music');
@@ -57,6 +59,8 @@ export class TestScene extends Phaser.Scene
         
         this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
         this.itemSound = this.sound.add('itemPickup', {volume: 1, loop: false});
+        this.bombSound = this.sound.add('bombPlaced', {volume: 1, loop: false});
+        this.bombExplosion = this.sound.add('bombExplodes', {volume: 1, loop: false});
         
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);

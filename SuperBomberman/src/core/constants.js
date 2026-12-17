@@ -8,7 +8,7 @@ export const GAME_SIZE =
 {
     WIDTH: 512,
     HEIGHT: 448,
-    TILE: 32
+    TILE: 16
 };
 
 export const PLAYER = 

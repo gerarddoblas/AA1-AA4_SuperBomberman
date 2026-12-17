@@ -32,6 +32,9 @@ export class Bomb extends Phaser.Physics.Arcade.Sprite {
     }
 
     explode() {
+
+        this._scene.bombExplosion.play();
+
         //Center
         var explosion = this.getExplosion();
         explosion.enableBody(true, this.x, this.y, true, true);

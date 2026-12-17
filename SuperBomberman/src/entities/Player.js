@@ -63,6 +63,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     placeBomb() {
         console.log(this._bombCount);
 
+        this._scene.bombSound.play();
+
+
         if(this._bombCount <= this._scene.bombs.countActive()) return;
         
         var bomb = this._scene.bombs.getFirst(false);
