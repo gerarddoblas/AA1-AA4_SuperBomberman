@@ -31,6 +31,8 @@ export class TestScene extends Phaser.Scene
             {frameWidth:16,frameHeight:16});
 
         //Import explosion sprites and separate in 3 animations
+        this.load.spritesheet('fire','BombExplosion.png',
+            {frameWidth:16,frameHeight:16});
         //Center
         //Middle
         //Tip
@@ -154,6 +156,44 @@ export class TestScene extends Phaser.Scene
                 {start: 0, end: 5}),
                 frameRate: 2,
                 spacing: 2,
+                yoyo: true,
+                repeat: -1
+            });
+
+
+        // Fire animations
+        this.anims.create(
+            {
+                key: 'center_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 0, end: 4}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'middle_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 5, end: 9}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'tip_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 10, end: 14}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
                 yoyo: true,
                 repeat: -1
             });

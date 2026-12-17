@@ -22,7 +22,7 @@ export const PLAYER =
 export const BOMB = 
 {
     COOLDOWN: 500,
-    DURATION: 1000,
+    DURATION: 3000,
     EXPLOSION: {
         LIFE: 1000,
         TYPE: {
@@ -72,7 +72,7 @@ export const DIRECTION =
 {
     //Counter-clockwise
     RIGHT: {x: 1, y: 0, angle: 0},
-    UP: {x: 0, y: -1, angle: 90},
+    UP: {x: 0, y: 1, angle: 90},
     LEFT: {x: -1, y: 0, angle: 180},
-    DOWN: {x: 0, y: 1, angle: 270}
+    DOWN: {x: 0, y: -1, angle: 270}
 };
