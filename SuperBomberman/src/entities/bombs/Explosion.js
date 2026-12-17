@@ -28,12 +28,15 @@ export class Explosion extends Phaser.Physics.Arcade.Sprite {
         switch(this._type) {
             case BOMB.EXPLOSION.TYPE.CENTER:
                 //Center
+                this.anims.play('center_fire', true);
                 break;
             case BOMB.EXPLOSION.TYPE.MIDDLE:
                 //Middle
+                this.anims.play('middle_fire', true);
                 break;
             case BOMB.EXPLOSION.TYPE.TIP:
                 //Tip
+                this.anims.play('tip_fire', true);
                 break;
             default:
                 console.log("Invalid bomb animation!");
