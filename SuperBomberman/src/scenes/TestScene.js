@@ -6,6 +6,7 @@ import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
 import { MapManager } from "../managers/MapManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
+import { Enemy } from "../entities/enemies/Enemy.js";
 
 export class TestScene extends Phaser.Scene
 {
@@ -29,6 +30,9 @@ export class TestScene extends Phaser.Scene
 
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('propene','Propene.png',
+            {frameWidth:16,frameHeight:24});
 
         //Import explosion sprites and separate in 3 animations
         this.load.spritesheet('fire','BombExplosion.png',
@@ -66,6 +70,7 @@ export class TestScene extends Phaser.Scene
         this.inputManager = new InputManager(this, 0, 0);
         this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
+        this.propene = new Enemy(this, 20, 50, 'propene');
         this.createPools();
         this.mapManager = new MapManager(this, 0, 0);
         
