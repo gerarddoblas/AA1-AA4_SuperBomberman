@@ -27,5 +27,20 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
 
     onCollision() {
         this._ai.onCollision();
+        
+        switch(this._direction) {
+            case Direction.RIGHT:
+                this.anims.play(_texture + '_right', true);
+                break;
+            case Direction.UP:
+                this.anims.play(_texture + '_up', true);
+                break;
+            case Direction.LEFT:
+                this.anims.play(_texture + '_left', true);
+                break;
+            case Direction.DOWN:
+                this.anims.play(_texture + '_down', true);
+                break;
+        }
     }
 }

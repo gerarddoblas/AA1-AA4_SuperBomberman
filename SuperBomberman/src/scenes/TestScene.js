@@ -69,8 +69,8 @@ export class TestScene extends Phaser.Scene
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
         this.scoreManager = new ScoreManager(this, 0, 0);
-        this.player = new Player(this, 0, 0, 'hero');
-        this.propene = new Enemy(this, 20, 50, 'propene');
+        this.player = new Player(this, 200, 0, 'hero');
+        this.propene = new Enemy(this, 0, 24, 'propene');
         this.createPools();
         this.mapManager = new MapManager(this, 0, 0);
         
@@ -158,6 +158,8 @@ export class TestScene extends Phaser.Scene
                 repeat: -1
             });
         
+
+        // Denkyun animations
         this.anims.create(
             {
                 key: 'denkyun_moving',
@@ -169,6 +171,47 @@ export class TestScene extends Phaser.Scene
                 repeat: -1
             });
 
+
+            // Propene animations
+            this.anims.create(
+            {
+                key: 'propene_right',
+                frames:this.anims.generateFrameNumbers('propene', 
+                {start: 8, end: 11}),
+                frameRate: 2,
+                spacing: 1,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'propene_down',
+                frames:this.anims.generateFrameNumbers('propene', 
+                {start: 0, end: 3}),
+                frameRate: 2,
+                spacing: 1,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'propene_up',
+                frames:this.anims.generateFrameNumbers('propene', 
+                {start: 4, end: 7}),
+                frameRate: 2,
+                spacing: 1,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'propene_left',
+                frames:this.anims.generateFrameNumbers('propene', 
+                {start: 4, end: 7}),
+                frameRate: 2,
+                spacing: 1,
+                repeat: -1
+            });
 
         // Fire animations
         this.anims.create(
