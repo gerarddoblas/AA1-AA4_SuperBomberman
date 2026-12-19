@@ -61,6 +61,11 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     placeBomb() {
+        console.log(this._bombCount);
+
+        this._scene.bombSound.play();
+
+
         if(this._bombCount <= this._scene.bombs.countActive()) return;
         
         var bomb = this._scene.bombs.getFirst(false);
@@ -75,12 +80,28 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     setAnimation(movement) {
+        
         if(movement.x != 0.0) {
-            this.setFlipX(movement.x > 0);
+            this.setFlipX(movement.x < 0);
             this.anims.play('run_hero', true);
+            if (!this._scene.walkSound.isPlaying)
+                this._scene.walkSound.play();
         }
-        if(movement.y > 0) this.anims.play('run_hero_down', true);
-        if(movement.y < 0) this.anims.play('run_hero_up', true);
-        if(movement.x == 0 && movement.y == 0) this.anims.stop().setFrame(4);
+        if(movement.y > 0) {
+            this.anims.play('run_hero_down', true);
+            if (!this._scene.walkSound.isPlaying)
+                this._scene.walkSound.play();
+        };
+        if(movement.y < 0) {
+            this.anims.play('run_hero_up', true);
+            if (!this._scene.walkSound.isPlaying)
+                this._scene.walkSound.play();
+        };
+        if(movement.x == 0 && movement.y == 0) 
+            {
+                this.anims.stop().setFrame(1)
+                if (this._scene.walkSound.isPlaying)
+                    this._scene.walkSound.stop()
+            };
     }
 }

@@ -1,10 +1,11 @@
 import { LEVEL_SIZE, PLAYER } from "../core/constants.js";
+import { Bomb } from "../entities/bombs/Bomb.js";
 import { Player } from "../entities/Player.js";
 import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
 import { InputManager } from "../managers/InputManager.js";
+import { MapManager } from "../managers/MapManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
-import { Enemy } from "../entities/enemies/Enemy.js";
 
 export class TestScene extends Phaser.Scene
 {
@@ -12,48 +13,89 @@ export class TestScene extends Phaser.Scene
     {
         super({key:'Test'});
     }
-    
+
     preload()
     {
+        //Camera
         this.cameras.main.setBackgroundColor('#F00');
+
+        //Sprites
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
-            {frameWidth:16,frameHeight:26});
-        }
+            {frameWidth:16,frameHeight:24});
         
+        this.load.spritesheet('items','items.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('bomb','bomb.png',
+            {frameWidth:16,frameHeight:16});
+
+        //Import explosion sprites and separate in 3 animations
+        this.load.spritesheet('fire','BombExplosion.png',
+            {frameWidth:16,frameHeight:16});
+        //Center
+        //Middle
+        //Tip
+
+        this.load.spritesheet('denkyun','denkyun.png',
+            {frameWidth:16,frameHeight:16});
+
+        //Sounds
+        this.load.setPath('assets/sounds');
+        this.load.audio('walk', 'Walking2.wav');
+        this.load.audio('itemPickup', 'ItemGet.wav');
+        this.load.audio('bombPlaced', 'PlaceBomb.wav');
+        this.load.audio('bombExplodes', 'BombExplodes.wav');
+
+        //Music
+        this.load.setPath('assets/music');
+        this.load.audio('musicOne', 'world1.mp3');
+
+    }
+    
     create() {
-
+        
         this.loadAnimations();
-
+        
+        this.walkSound = this.sound.add('walk', {volume: 1, loop: true});
+        this.itemSound = this.sound.add('itemPickup', {volume: 1, loop: false});
+        this.bombSound = this.sound.add('bombPlaced', {volume: 1, loop: false});
+        this.bombExplosion = this.sound.add('bombExplodes', {volume: 1, loop: false});
+        
         this.cursors = this.input.keyboard.createCursorKeys();
         this.inputManager = new InputManager(this, 0, 0);
         this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 0, 0, 'hero');
         this.createPools();
+        this.mapManager = new MapManager(this, 0, 0);
+        
         this.setCollisions();
 
-        this.powerUps.add(new BombUp(this, 200, 200, 'bombup'));
-        this.enemies.add(new Enemy(this, 300, 300, 'hero'));
+        this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
+        this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
+
+        //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
+
+        this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
+        this.levelMusic.play();
     }
 
     createPools() {
         this.bombs = this.physics.add.group();
         this.explosions = this.physics.add.group();
         this.powerUps = this.physics.add.group();
-        this.enemies = this.physics.add.group({ collideWorldBounds: true });
     }
 
     setCollisions() {
         this.physics.add.collider(this.player, this.bombs);
         this.physics.add.overlap(this.player, this.explosions, function(player, explosion) { player.damage(); });
         this.physics.add.overlap(this.player, this.powerUps, function(player, powerUp) { powerUp.onPickUp(); });
-        this.physics.add.collider(this.player, this.enemies, function(player, enemy) { enemy.onCollision(); });
     }
 
     loadAnimations(){
         this.anims.create(
             {
-                key: 'run_hero',
+                key: 'run_hero_down',
                 frames:this.anims.generateFrameNumbers('hero', 
                 {start:0, end: 2}),
                 frameRate: 6,
@@ -63,9 +105,9 @@ export class TestScene extends Phaser.Scene
 
         this.anims.create(
             {
-                key: 'run_hero_down',
+                key: 'run_hero',
                 frames:this.anims.generateFrameNumbers('hero', 
-                {start:3, end: 5}),
+                {start:12, end: 14}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -75,8 +117,87 @@ export class TestScene extends Phaser.Scene
             {
                 key: 'run_hero_up',
                 frames:this.anims.generateFrameNumbers('hero', 
-                {start:6, end: 8}),
+                {start:24, end: 26}),
                 frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_bombUp',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [0, 8]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+            this.anims.create(
+            {
+                key: 'item_fireUp',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [1, 9]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'bomb_boggling',
+                frames:this.anims.generateFrameNumbers('bomb', 
+                {start: 0, end: 3}),
+                frameRate: 2,
+                yoyo: true,
+                repeat: -1
+            });
+        
+        this.anims.create(
+            {
+                key: 'denkyun_moving',
+                frames:this.anims.generateFrameNumbers('denkyun', 
+                {start: 0, end: 5}),
+                frameRate: 2,
+                spacing: 2,
+                yoyo: true,
+                repeat: -1
+            });
+
+
+        // Fire animations
+        this.anims.create(
+            {
+                key: 'center_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 0, end: 4}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'middle_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 5, end: 9}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'tip_fire',
+                frames:this.anims.generateFrameNumbers('fire', 
+                {start: 10, end: 14}),
+                frameRate: 2,
+                spacing: 1,
+                margin: 1,
                 yoyo: true,
                 repeat: -1
             });
