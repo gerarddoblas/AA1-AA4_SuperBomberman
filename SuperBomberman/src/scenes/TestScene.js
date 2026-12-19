@@ -71,6 +71,7 @@ export class TestScene extends Phaser.Scene
         this.scoreManager = new ScoreManager(this, 0, 0);
         this.player = new Player(this, 200, 0, 'hero');
         this.propene = new Enemy(this, 0, 24, 'propene');
+        this.denkyun = new Enemy(this, 0, 48, 'denkyun');
         this.createPools();
         this.mapManager = new MapManager(this, 0, 0);
         
