@@ -3,6 +3,7 @@ import { Bomb } from "../entities/bombs/Bomb.js";
 import { Player } from "../entities/Player.js";
 import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
+import { Kick } from "../entities/powerups/Kick.js";
 import { InputManager } from "../managers/InputManager.js";
 import { MapManager } from "../managers/MapManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
@@ -71,6 +72,7 @@ export class TestScene extends Phaser.Scene
         
         this.setCollisions();
 
+        this.powerUps.add(new Kick(this, 250, 250, 'kick', 'item_kick'));
         this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
 
@@ -122,7 +124,7 @@ export class TestScene extends Phaser.Scene
                 yoyo: true,
                 repeat: -1
             });
-
+            //ITEMS
         this.anims.create(
             {
                 key: 'item_bombUp',
@@ -138,6 +140,16 @@ export class TestScene extends Phaser.Scene
                 key: 'item_fireUp',
                 frames:this.anims.generateFrameNumbers('items', 
                 {frames: [1, 9]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+            
+            this.anims.create(
+            {
+                key: 'item_kick',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [18, 26]}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
