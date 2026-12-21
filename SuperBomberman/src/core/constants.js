@@ -8,7 +8,7 @@ export const GAME_SIZE =
 {
     WIDTH: 512,
     HEIGHT: 448,
-    TILE: 32
+    TILE: 16
 };
 
 export const PLAYER = 
@@ -22,8 +22,15 @@ export const PLAYER =
 export const BOMB = 
 {
     COOLDOWN: 500,
-    DURATION: 1000,
-    EXPLOSION_LIFE: 1000,
+    DURATION: 3000,
+    EXPLOSION: {
+        LIFE: 1000,
+        TYPE: {
+            CENTER: 0,
+            MIDDLE: 1,
+            TIP: 2
+        }
+    },
     RADIUS: {
         DEFAULT: 1,
         MAX: 10
@@ -65,7 +72,7 @@ export const DIRECTION =
 {
     //Counter-clockwise
     RIGHT: {x: 1, y: 0, angle: 0},
-    UP: {x: 0, y: -1, angle: 90},
+    UP: {x: 0, y: 1, angle: 90},
     LEFT: {x: -1, y: 0, angle: 180},
-    DOWN: {x: 0, y: 1, angle: 270}
+    DOWN: {x: 0, y: -1, angle: 270}
 };
