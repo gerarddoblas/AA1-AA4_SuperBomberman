@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="17" height="13" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="49">
+ <tileset firstgid="1" name="Peacetown" tilewidth="16" tileheight="16" tilecount="45" columns="9">
+  <grid orientation="orthogonal" width="16" height="24"/>
+  <image source="../../tilesets/Peacetown.png" width="154" height="86"/>
+ </tileset>
+ <tileset firstgid="46" name="Propene" tilewidth="16" tileheight="24" tilecount="16" columns="16">
+  <image source="../../../sprites/spritesheets/Propene.png" width="259" height="24"/>
+ </tileset>
+ <layer id="1" name="EX_WALLS" width="17" height="13">
+  <data encoding="csv">
+2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,
+20,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,45
+</data>
+ </layer>
+ <layer id="3" name="BACKGROUND" width="17" height="13">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,0,
+0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,
+0,13,13,13,0,13,13,13,13,13,13,13,13,13,13,13,0,
+0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,
+0,13,13,13,13,13,13,13,0,13,13,13,13,13,13,13,0,
+0,0,0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,
+0,13,13,13,13,13,13,13,13,13,0,13,13,13,0,13,0,
+0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,
+0,13,13,13,13,13,13,13,13,13,13,13,0,13,13,13,0,
+0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,13,0,
+0,13,13,13,0,13,13,13,13,13,0,0,13,13,13,13,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <group id="7" name="DESTRUCTIBLES">
+  <objectgroup id="10" name="ENEMY">
+   <object id="1" name="(ENEMY_PUROPEN)" x="183.871" y="118.975">
+    <point/>
+   </object>
+   <object id="3" name="(ENEMY_PUROPEN)" x="87.7518" y="101.017">
+    <point/>
+   </object>
+   <object id="4" name="(ENEMY_PUROPEN)" x="55.9163" y="153.464">
+    <point/>
+   </object>
+  </objectgroup>
+  <objectgroup id="12" name="EXPLOTABLES">
+   <object id="5" name="(EXPLOTABLE)" x="56.1203" y="23.2644">
+    <point/>
+   </object>
+   <object id="6" name="(EXPLOTABLE)" x="87.7518" y="24.0807">
+    <point/>
+   </object>
+   <object id="7" name="(EXPLOTABLE)" x="40.2026" y="58.1611">
+    <point/>
+   </object>
+   <object id="9" name="(EXPLOTABLE)" x="23.0604" y="57.5489">
+    <point/>
+   </object>
+   <object id="10" name="(EXPLOTABLE)" x="23.2644" y="74.8951">
+    <point/>
+   </object>
+   <object id="11" name="(EXPLOTABLE)" x="55.7122" y="74.6911">
+    <point/>
+   </object>
+   <object id="12" name="(EXPLOTABLE)" x="55.1" y="89.9966">
+    <point/>
+   </object>
+   <object id="13" name="(EXPLOTABLE)" x="23.0604" y="90.2007">
+    <point/>
+   </object>
+   <object id="14" name="(EXPLOTABLE)" x="87.9559" y="75.0992">
+    <point/>
+   </object>
+   <object id="15" name="(EXPLOTABLE)" x="87.7518" y="59.1815">
+    <point/>
+   </object>
+   <object id="16" name="(EXPLOTABLE)" x="120.608" y="26.1215">
+    <point/>
+   </object>
+   <object id="17" name="(EXPLOTABLE)" x="136.321" y="26.1215">
+    <point/>
+   </object>
+   <object id="18" name="(EXPLOTABLE)" x="167.953" y="27.3459">
+    <point/>
+   </object>
+   <object id="19" name="(EXPLOTABLE)" x="151.219" y="59.9977">
+    <point/>
+   </object>
+   <object id="20" name="(EXPLOTABLE)" x="119.995" y="44.08">
+    <point/>
+   </object>
+   <object id="21" name="(EXPLOTABLE)" x="119.791" y="62.0385">
+    <point/>
+   </object>
+   <object id="22" name="(EXPLOTABLE)" x="120.404" y="78.1603">
+    <point/>
+   </object>
+   <object id="23" name="(EXPLOTABLE)" x="183.871" y="60.61">
+    <point/>
+   </object>
+   <object id="24" name="(EXPLOTABLE)" x="151.219" y="125.71">
+    <point/>
+   </object>
+   <object id="25" name="(EXPLOTABLE)" x="135.913" y="124.893">
+    <point/>
+   </object>
+   <object id="26" name="(EXPLOTABLE)" x="119.995" y="109.792">
+    <point/>
+   </object>
+   <object id="27" name="(EXPLOTABLE)" x="120.2" y="125.914">
+    <point/>
+   </object>
+   <object id="28" name="(EXPLOTABLE)" x="105.098" y="125.301">
+    <point/>
+   </object>
+   <object id="29" name="(EXPLOTABLE)" x="88.16" y="126.322">
+    <point/>
+   </object>
+   <object id="30" name="(EXPLOTABLE)" x="72.4463" y="156.117">
+    <point/>
+   </object>
+   <object id="31" name="(EXPLOTABLE)" x="87.3437" y="172.647">
+    <point/>
+   </object>
+   <object id="32" name="(EXPLOTABLE)" x="23.0604" y="140.607">
+    <point/>
+   </object>
+   <object id="33" name="(EXPLOTABLE)" x="23.0604" y="155.913">
+    <point/>
+   </object>
+   <object id="34" name="(EXPLOTABLE)" x="199.788" y="157.137">
+    <point/>
+   </object>
+   <object id="35" name="(EXPLOTABLE)" x="216.114" y="109.792">
+    <point/>
+   </object>
+   <object id="36" name="(EXPLOTABLE)" x="217.135" y="92.2414">
+    <point/>
+   </object>
+   <object id="37" name="(EXPLOTABLE)" x="216.114" y="62.4466">
+    <point/>
+   </object>
+   <object id="38" name="(EXPLOTABLE)" x="152.647" y="141.831">
+    <point/>
+   </object>
+  </objectgroup>
+ </group>
+ <group id="5" name="IN_WALLS">
+  <objectgroup id="13" name="INDESTRUCTIBLES_RNG">
+   <object id="39" name="INDESTRUCTIBLE_RNG" x="23.0604" y="106.323">
+    <point/>
+   </object>
+   <object id="40" name="INDESTRUCTIBLE_RNG" x="72.2422" y="58.5692">
+    <point/>
+   </object>
+   <object id="41" name="INDESTRUCTIBLE_RNG" x="136.73" y="91.2211">
+    <point/>
+   </object>
+   <object id="42" name="INDESTRUCTIBLE_RNG" x="72.8544" y="188.564">
+    <point/>
+   </object>
+   <object id="43" name="INDESTRUCTIBLE_RNG" x="200.197" y="124.485">
+    <point/>
+   </object>
+   <object id="44" name="INDESTRUCTIBLE_RNG" x="169.381" y="125.914">
+    <point/>
+   </object>
+   <object id="45" name="INDESTRUCTIBLE_RNG" x="169.381" y="189.381">
+    <point/>
+   </object>
+   <object id="46" name="INDESTRUCTIBLE_RNG" x="185.503" y="188.564">
+    <point/>
+   </object>
+  </objectgroup>
+  <layer id="4" name="INDESTRUCTIBLES" width="17" height="13">
+   <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,12,0,12,0,12,0,12,0,12,0,12,0,12,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,12,0,12,0,12,0,12,0,12,0,12,0,12,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,12,0,12,0,12,0,12,0,12,0,12,0,12,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,12,0,12,0,12,0,12,0,12,0,12,0,12,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,12,0,12,0,12,0,12,0,12,0,12,0,12,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+  </layer>
+ </group>
+ <objectgroup id="14" name="PLAYER">
+  <object id="47" name="(PLAYER)" x="24.897" y="25.3052">
+   <point/>
+  </object>
+ </objectgroup>
+</map>
