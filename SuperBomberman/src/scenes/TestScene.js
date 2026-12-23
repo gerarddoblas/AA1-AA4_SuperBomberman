@@ -23,6 +23,9 @@ export class TestScene extends Phaser.Scene
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
             {frameWidth:16,frameHeight:24});
+
+        this.load.spritesheet('victory','BombermanCheering.png',
+            {frameWidth:15,frameHeight:37});
         
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
@@ -122,6 +125,18 @@ export class TestScene extends Phaser.Scene
                 yoyo: true,
                 repeat: -1
             });
+
+        this.anims.create(
+            {
+                key: 'cheering',
+                frames:this.anims.generateFrameNumbers('victory', 
+                {start:0, end: 6}),
+                frameRate: 6,
+                spacing: 2,
+                yoyo: true,
+                repeat: -1
+            });
+
 
         this.anims.create(
             {

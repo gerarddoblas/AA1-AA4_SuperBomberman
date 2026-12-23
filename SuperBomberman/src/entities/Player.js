@@ -105,3 +105,5 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
             };
     }
 }
+
+//this.anims.play('cheering', true);
