@@ -1,0 +1,32 @@
+{
+    "activeFile": "",
+    "expandedProjectPaths": [
+    ],
+    "file.lastUsedOpenFilter": "Todos los archivos (*)",
+    "fileStates": {
+        "Peacetown.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 3
+        },
+        "Propene.tsx": {
+            "dynamicWrapping": true,
+            "scaleInDock": 4
+        }
+    },
+    "map.height": 13,
+    "map.lastUsedFormat": "tmx",
+    "map.tileHeight": 16,
+    "map.tileWidth": 16,
+    "map.width": 17,
+    "openFiles": [
+    ],
+    "project": "A-1.tiled-project",
+    "recentFiles": [
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 24,
+        "width": 16
+    },
+    "tileset.type": 0
+}
