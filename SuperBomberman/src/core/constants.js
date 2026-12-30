@@ -44,6 +44,7 @@ export const SCORE =
     KICK: 3000,
     SPEED_UP: 400,
     SUIT: 500,
+    CLOCK: 500,
     ONEUP: 500,
     HEART: 800,
     ICECANDY: 500,
