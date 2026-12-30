@@ -8,6 +8,9 @@ import { IceCandy } from "../entities/powerups/IceCandy.js";
 import { Heart } from "../entities/powerups/Heart.js";
 import { Cake } from "../entities/powerups/Cake.js";
 import { Suit } from "../entities/powerups/Suit.js";
+import { Oneup } from "../entities/powerups/Oneup.js";
+import { Speedup } from "../entities/powerups/Speedup.js";
+import { SelectItem } from "../entities/powerups/SelectItem.js";
 import { Kick } from "../entities/powerups/Kick.js";
 import { InputManager } from "../managers/InputManager.js";
 import { MapManager } from "../managers/MapManager.js";
@@ -85,6 +88,9 @@ export class TestScene extends Phaser.Scene
         this.powerUps.add(new Heart(this, 300, 300, 'bombup', 'item_heart'));
         this.powerUps.add(new Cake(this, 200, 300, 'bombup', 'item_cake'));
         this.powerUps.add(new Suit(this, 100, 300, 'bombup', 'item_suit'));
+        this.powerUps.add(new Oneup(this, 100, 250, 'bombup', 'item_oneup'));
+        this.powerUps.add(new Speedup(this, 100, 200, 'bombup', 'item_speedup'));
+        this.powerUps.add(new SelectItem(this, 100, 100, 'bombup', 'item_selectItem'));
         //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
 
         this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
@@ -213,6 +219,41 @@ export class TestScene extends Phaser.Scene
                 yoyo: true,
                 repeat: -1
             });
+
+
+        this.anims.create(
+            {
+                key: 'item_oneup',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [22, 30]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+            
+        this.anims.create(
+            {
+                key: 'item_speedup',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [17, 25]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+
+        this.anims.create(
+            {
+                key: 'item_selectItem',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [34, 42]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        //Bombs
 
         this.anims.create(
             {
