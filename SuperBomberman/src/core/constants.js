@@ -41,7 +41,8 @@ export const SCORE =
 {
     FIRE_UP: 200,
     BOMB_UP: 10,
-    KICK: 10
+    KICK: 10,
+    ICECREAM: 1000
 };
 
 export const LEVEL_SIZE = 
