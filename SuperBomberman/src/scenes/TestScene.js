@@ -77,6 +77,7 @@ export class TestScene extends Phaser.Scene
         this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
         this.powerUps.add(new IceCream(this, 200, 250, 'bombup', 'item_icecream'));
+        this.powerUps.add(new IceCream(this, 300, 250, 'bombup', 'item_icecandy'));
         //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
 
         this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
@@ -161,6 +162,16 @@ export class TestScene extends Phaser.Scene
                 key: 'item_icecream',
                 frames:this.anims.generateFrameNumbers('items', 
                 {frames: [39, 47]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_icecandy',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [38, 46]}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
