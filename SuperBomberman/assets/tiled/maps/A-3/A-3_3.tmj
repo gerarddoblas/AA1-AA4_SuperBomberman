@@ -791,8 +791,17 @@
  "tileheight":16,
  "tilesets":[
         {
+         "columns":6,
          "firstgid":1,
-         "source":"Greenvillage.tsx"
+         "image":"..\/..\/tilesets\/Greenvillage.png",
+         "imageheight":64,
+         "imagewidth":96,
+         "margin":0,
+         "name":"Greenvillage",
+         "spacing":0,
+         "tilecount":24,
+         "tileheight":16,
+         "tilewidth":16
         }],
  "tilewidth":16,
  "type":"map",
