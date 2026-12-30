@@ -42,8 +42,9 @@ export const SCORE =
     FIRE_UP: 200,
     BOMB_UP: 10,
     KICK: 10,
-    ICECANDY: 750,
-    ICECREAM: 1000
+    HEART: 800,
+    ICECANDY: 500,
+    ICECREAM: 50000
 };
 
 export const LEVEL_SIZE = 
