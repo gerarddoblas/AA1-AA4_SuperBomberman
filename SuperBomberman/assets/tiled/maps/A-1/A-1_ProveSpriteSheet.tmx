@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="17" height="13" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="53">
+ <editorsettings>
+  <export target="A-1_2.tmj" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" source="Peacetown.tsx"/>
+ <tileset firstgid="46" source="Peacetown.tsx"/>
+ <layer id="1" name="EX_WALLS" width="17" height="13">
+  <data encoding="csv">
+1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+8,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+15,16,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0
+</data>
+ </layer>
+ <layer id="3" name="BACKGROUND" width="17" height="13">
+  <data encoding="csv">
+0,0,49,49,49,49,49,49,49,49,49,49,49,49,49,51,52,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,56,0,56,0,56,0,56,0,56,0,56,0,56,58,59,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,56,0,56,0,56,0,56,0,56,0,56,0,56,58,59,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,56,0,56,0,56,0,56,0,56,0,56,0,56,58,59,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,56,0,56,0,56,0,56,0,56,0,56,0,56,58,59,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,56,0,56,0,56,0,56,0,56,0,56,0,56,58,59,
+0,0,56,56,56,56,56,56,56,56,56,56,56,56,56,58,59,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65,66
+</data>
+ </layer>
+ <layer id="4" name="IN_WALLS" width="17" height="13">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,10,0,10,0,10,0,10,0,10,0,10,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,10,0,10,0,10,0,10,0,10,0,10,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,10,0,10,0,10,0,10,0,10,0,10,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,10,0,10,0,10,0,10,0,10,0,10,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,10,0,10,0,10,0,10,0,10,0,10,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="13" name="IN_WALLS_RNG" visible="0">
+  <object id="39" name="IN_WALLS_RNG" x="40" y="104">
+   <point/>
+  </object>
+  <object id="40" name="IN_WALLS_RNG" x="88" y="56">
+   <point/>
+  </object>
+  <object id="41" name="IN_WALLS_RNG" x="152" y="88">
+   <point/>
+  </object>
+  <object id="42" name="IN_WALLS_RNG" x="88" y="184">
+   <point/>
+  </object>
+  <object id="43" name="IN_WALLS_RNG" x="216" y="120">
+   <point/>
+  </object>
+  <object id="44" name="IN_WALLS_RNG" x="184" y="120">
+   <point/>
+  </object>
+  <object id="45" name="IN_WALLS_RNG" x="184" y="184">
+   <point/>
+  </object>
+  <object id="46" name="IN_WALLS_RNG" x="200" y="184">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="10" name="ENEMY" visible="0">
+  <object id="1" name="PUROPEN" x="200" y="120">
+   <point/>
+  </object>
+  <object id="3" name="PUROPEN" x="104" y="88">
+   <point/>
+  </object>
+  <object id="4" name="PUROPEN" x="72" y="152">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="12" name="EXPLOTABLES">
+  <object id="7" name="EXPLOTABLE" x="136" y="24">
+   <point/>
+  </object>
+  <object id="9" name="EXPLOTABLE" x="72" y="40">
+   <point/>
+  </object>
+  <object id="10" name="EXPLOTABLE" x="168" y="40">
+   <point/>
+  </object>
+  <object id="37" name="EXPLOTABLE" x="200" y="40">
+   <point/>
+  </object>
+  <object id="11" name="EXPLOTABLE" x="72" y="56">
+   <point/>
+  </object>
+  <object id="12" name="EXPLOTABLE" x="136" y="56">
+   <point/>
+  </object>
+  <object id="13" name="EXPLOTABLE" x="152" y="56">
+   <point/>
+  </object>
+  <object id="14" name="EXPLOTABLE" x="200" y="56">
+   <point/>
+  </object>
+  <object id="15" name="EXPLOTABLE" x="40" y="72">
+   <point/>
+  </object>
+  <object id="16" name="EXPLOTABLE" x="200" y="72">
+   <point/>
+  </object>
+  <object id="19" name="EXPLOTABLE" x="56" y="88">
+   <point/>
+  </object>
+  <object id="20" name="EXPLOTABLE" x="104" y="88">
+   <point/>
+  </object>
+  <object id="21" name="EXPLOTABLE" x="152" y="88">
+   <point/>
+  </object>
+  <object id="22" name="EXPLOTABLE" x="168" y="88">
+   <point/>
+  </object>
+  <object id="23" name="EXPLOTABLE" x="184" y="88">
+   <point/>
+  </object>
+  <object id="24" name="EXPLOTABLE" x="216" y="88">
+   <point/>
+  </object>
+  <object id="25" name="EXPLOTABLE" x="232" y="88">
+   <point/>
+  </object>
+  <object id="26" name="EXPLOTABLE" x="40" y="104">
+   <point/>
+  </object>
+  <object id="27" name="EXPLOTABLE" x="136" y="104">
+   <point/>
+  </object>
+  <object id="28" name="EXPLOTABLE" x="232" y="104">
+   <point/>
+  </object>
+  <object id="29" name="EXPLOTABLE" x="56" y="120">
+   <point/>
+  </object>
+  <object id="30" name="EXPLOTABLE" x="120" y="120">
+   <point/>
+  </object>
+  <object id="31" name="EXPLOTABLE" x="168" y="120">
+   <point/>
+  </object>
+  <object id="32" name="EXPLOTABLE" x="200" y="120">
+   <point/>
+  </object>
+  <object id="33" name="EXPLOTABLE" x="216" y="120">
+   <point/>
+  </object>
+  <object id="34" name="EXPLOTABLE" x="72" y="136">
+   <point/>
+  </object>
+  <object id="35" name="EXPLOTABLE" x="56" y="152">
+   <point/>
+  </object>
+  <object id="36" name="EXPLOTABLE" x="184" y="152">
+   <point/>
+  </object>
+  <object id="38" name="EXPLOTABLE" x="104" y="168">
+   <point/>
+  </object>
+  <object id="49" name="EXPLOTABLE" x="136" y="168">
+   <point/>
+  </object>
+  <object id="50" name="EXPLOTABLE" x="168" y="168">
+   <point/>
+  </object>
+  <object id="51" name="EXPLOTABLE" x="88" y="184">
+   <point/>
+  </object>
+  <object id="52" name="EXPLOTABLE" x="168" y="184">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="14" name="PLAYER">
+  <object id="47" name="PLAYER" x="40" y="24">
+   <point/>
+  </object>
+ </objectgroup>
+</map>
