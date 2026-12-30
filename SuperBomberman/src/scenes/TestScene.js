@@ -6,6 +6,8 @@ import { FireUp } from "../entities/powerups/FireUp.js";
 import { IceCream } from "../entities/powerups/IceCream.js";
 import { IceCandy } from "../entities/powerups/IceCandy.js";
 import { Heart } from "../entities/powerups/Heart.js";
+import { Cake } from "../entities/powerups/Cake.js";
+import { Suit } from "../entities/powerups/Suit.js";
 import { Kick } from "../entities/powerups/Kick.js";
 import { InputManager } from "../managers/InputManager.js";
 import { MapManager } from "../managers/MapManager.js";
@@ -81,6 +83,8 @@ export class TestScene extends Phaser.Scene
         this.powerUps.add(new IceCream(this, 200, 250, 'bombup', 'item_icecream'));
         this.powerUps.add(new IceCandy(this, 300, 250, 'bombup', 'item_icecandy'));
         this.powerUps.add(new Heart(this, 300, 300, 'bombup', 'item_heart'));
+        this.powerUps.add(new Cake(this, 200, 300, 'bombup', 'item_cake'));
+        this.powerUps.add(new Suit(this, 100, 300, 'bombup', 'item_suit'));
         //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
 
         this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
@@ -190,6 +194,25 @@ export class TestScene extends Phaser.Scene
                 repeat: -1
             });
 
+        this.anims.create(
+            {
+                key: 'item_cake',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [33, 41]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_suit',
+                frames:this.anims.generateFrameNumbers('items', 
+                {frames: [6, 14]}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
 
         this.anims.create(
             {
