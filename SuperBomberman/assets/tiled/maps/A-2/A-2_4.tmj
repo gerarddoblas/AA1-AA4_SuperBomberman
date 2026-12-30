@@ -739,8 +739,17 @@
  "tileheight":16,
  "tilesets":[
         {
+         "columns":7,
          "firstgid":1,
-         "source":"Peacetown.tsx"
+         "image":"..\/..\/tilesets\/Peacetown.png",
+         "imageheight":48,
+         "imagewidth":112,
+         "margin":0,
+         "name":"Peacetown",
+         "spacing":0,
+         "tilecount":21,
+         "tileheight":16,
+         "tilewidth":16
         }],
  "tilewidth":16,
  "type":"map",
