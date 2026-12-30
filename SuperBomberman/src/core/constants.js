@@ -47,6 +47,7 @@ export const SCORE =
     CLOCK: 500,
     ONEUP: 500,
     HEART: 800,
+    WALL_PASS: 800,
     ICECANDY: 500,
     ICECREAM: 50000,
     CAKE: 999900
