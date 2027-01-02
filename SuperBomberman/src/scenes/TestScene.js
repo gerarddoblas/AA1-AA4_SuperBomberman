@@ -38,6 +38,46 @@ export class TestScene extends Phaser.Scene
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
 
+        this.load.spritesheet('bombItem','bombItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('fireItem','fireItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('bombCickItem','bombCickItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('iceCreamItem','iceCreamItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('iceCandyItem','iceCandyItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('heartItem','heartItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('cakeItem','cakeItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('vestItem','vestItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('oneUpItem','oneUpItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('speedUpItem','speedUpItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('selectItem','selectItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('clockItem','clockItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('passWallItem','passWallItem.png',
+            {frameWidth:16,frameHeight:16});
+
+
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
 
@@ -146,8 +186,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_bombUp',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [0, 8]}),
+                frames:this.anims.generateFrameNumbers('bombItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -156,8 +196,8 @@ export class TestScene extends Phaser.Scene
             this.anims.create(
             {
                 key: 'item_fireUp',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [1, 9]}),
+                frames:this.anims.generateFrameNumbers('fireItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -166,8 +206,8 @@ export class TestScene extends Phaser.Scene
             this.anims.create(
             {
                 key: 'item_kick',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [18, 26]}),
+                frames:this.anims.generateFrameNumbers('bombCickItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -176,8 +216,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_icecream',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [39, 47]}),
+                frames:this.anims.generateFrameNumbers('iceCreamItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -186,8 +226,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_icecandy',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [38, 46]}),
+                frames:this.anims.generateFrameNumbers('iceCandyItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -196,8 +236,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_heart',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [32, 40]}),
+                frames:this.anims.generateFrameNumbers('heartItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -206,8 +246,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_cake',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [33, 41]}),
+                frames:this.anims.generateFrameNumbers('cakeItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -216,8 +256,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_suit',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [6, 14]}),
+                frames:this.anims.generateFrameNumbers('vestItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -227,8 +267,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_oneup',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [22, 30]}),
+                frames:this.anims.generateFrameNumbers('oneUpItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -238,8 +278,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_speedup',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [17, 25]}),
+                frames:this.anims.generateFrameNumbers('speedUpItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -249,8 +289,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_selectItem',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [34, 42]}),
+                frames:this.anims.generateFrameNumbers('selectItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -259,8 +299,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_clock',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [23, 31]}),
+                frames:this.anims.generateFrameNumbers('clockItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -269,8 +309,8 @@ export class TestScene extends Phaser.Scene
         this.anims.create(
             {
                 key: 'item_wallPass',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [16, 24]}),
+                frames:this.anims.generateFrameNumbers('passWallItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1

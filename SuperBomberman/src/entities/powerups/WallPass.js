@@ -1,4 +1,5 @@
 import { PowerUp } from "./PowerUp.js";
+import { SCORE } from "../../core/constants.js";
 
 export class WallPass extends PowerUp {
     onPickUp() {
