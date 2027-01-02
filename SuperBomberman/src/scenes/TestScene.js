@@ -3,6 +3,17 @@ import { Bomb } from "../entities/bombs/Bomb.js";
 import { Player } from "../entities/Player.js";
 import { BombUp } from "../entities/powerups/BombUp.js";
 import { FireUp } from "../entities/powerups/FireUp.js";
+import { IceCream } from "../entities/powerups/IceCream.js";
+import { IceCandy } from "../entities/powerups/IceCandy.js";
+import { Heart } from "../entities/powerups/Heart.js";
+import { Cake } from "../entities/powerups/Cake.js";
+import { Suit } from "../entities/powerups/Suit.js";
+import { Oneup } from "../entities/powerups/Oneup.js";
+import { Speedup } from "../entities/powerups/Speedup.js";
+import { SelectItem } from "../entities/powerups/SelectItem.js";
+import { Clock } from "../entities/powerups/Clock.js";
+import { WallPass } from "../entities/powerups/WallPass.js";
+import { Kick } from "../entities/powerups/Kick.js";
 import { InputManager } from "../managers/InputManager.js";
 import { MapManager } from "../managers/MapManager.js";
 import { ScoreManager } from "../managers/ScoreManager.js";
@@ -27,6 +38,46 @@ export class TestScene extends Phaser.Scene
         
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('bombItem','bombItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('fireItem','fireItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('bombCickItem','bombCickItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('iceCreamItem','iceCreamItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('iceCandyItem','iceCandyItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('heartItem','heartItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('cakeItem','cakeItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('vestItem','vestItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('oneUpItem','oneUpItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('speedUpItem','speedUpItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('selectItem','selectItem.png',
+            {frameWidth:16,frameHeight:16});
+            
+        this.load.spritesheet('clockItem','clockItem.png',
+            {frameWidth:16,frameHeight:16});
+
+        this.load.spritesheet('passWallItem','passWallItem.png',
+            {frameWidth:16,frameHeight:16});
+
 
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
@@ -77,10 +128,19 @@ export class TestScene extends Phaser.Scene
         
         this.setCollisions();
 
+        this.powerUps.add(new Kick(this, 250, 250, 'kick', 'item_kick'));
         this.powerUps.add(new FireUp(this, 300, 200, 'bombup', 'item_fireUp'));
         this.powerUps.add(new BombUp(this, 200, 200, 'bombup', 'item_bombUp'));
-
-        //this.bombs.add(new Bomb(this, 100, 100, 'bombup', 'bomb_boggling'));
+        this.powerUps.add(new IceCream(this, 200, 250, 'bombup', 'item_icecream'));
+        this.powerUps.add(new IceCandy(this, 300, 250, 'bombup', 'item_icecandy'));
+        this.powerUps.add(new Heart(this, 300, 300, 'bombup', 'item_heart'));
+        this.powerUps.add(new Cake(this, 200, 300, 'bombup', 'item_cake'));
+        this.powerUps.add(new Suit(this, 100, 300, 'bombup', 'item_suit'));
+        this.powerUps.add(new Oneup(this, 100, 250, 'bombup', 'item_oneup'));
+        this.powerUps.add(new Speedup(this, 100, 200, 'bombup', 'item_speedup'));
+        this.powerUps.add(new SelectItem(this, 100, 100, 'bombup', 'item_selectItem'));
+        this.powerUps.add(new Clock(this, 100, 350, 'bombup', 'item_clock'));
+        this.powerUps.add(new WallPass(this, 100, 400, 'bombup', 'item_wallPass'));
 
         this.levelMusic = this.sound.add('musicOne', {volume: 1, loop: true});
         this.levelMusic.play();
@@ -128,12 +188,12 @@ export class TestScene extends Phaser.Scene
                 yoyo: true,
                 repeat: -1
             });
-
+            //ITEMS
         this.anims.create(
             {
                 key: 'item_bombUp',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [0, 8]}),
+                frames:this.anims.generateFrameNumbers('bombItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
@@ -142,12 +202,127 @@ export class TestScene extends Phaser.Scene
             this.anims.create(
             {
                 key: 'item_fireUp',
-                frames:this.anims.generateFrameNumbers('items', 
-                {frames: [1, 9]}),
+                frames:this.anims.generateFrameNumbers('fireItem', 
+                {start:0, end: 1}),
                 frameRate: 6,
                 yoyo: true,
                 repeat: -1
             });
+            
+            this.anims.create(
+            {
+                key: 'item_kick',
+                frames:this.anims.generateFrameNumbers('bombCickItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_icecream',
+                frames:this.anims.generateFrameNumbers('iceCreamItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_icecandy',
+                frames:this.anims.generateFrameNumbers('iceCandyItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_heart',
+                frames:this.anims.generateFrameNumbers('heartItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_cake',
+                frames:this.anims.generateFrameNumbers('cakeItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        this.anims.create(
+            {
+                key: 'item_suit',
+                frames:this.anims.generateFrameNumbers('vestItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+
+        this.anims.create(
+            {
+                key: 'item_oneup',
+                frames:this.anims.generateFrameNumbers('oneUpItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+            
+        this.anims.create(
+            {
+                key: 'item_speedup',
+                frames:this.anims.generateFrameNumbers('speedUpItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+
+        this.anims.create(
+            {
+                key: 'item_selectItem',
+                frames:this.anims.generateFrameNumbers('selectItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+            
+        this.anims.create(
+            {
+                key: 'item_clock',
+                frames:this.anims.generateFrameNumbers('clockItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+            
+        this.anims.create(
+            {
+                key: 'item_wallPass',
+                frames:this.anims.generateFrameNumbers('passWallItem', 
+                {start:0, end: 1}),
+                frameRate: 6,
+                yoyo: true,
+                repeat: -1
+            });
+
+        //Bombs
 
         this.anims.create(
             {
