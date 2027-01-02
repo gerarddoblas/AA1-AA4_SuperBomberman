@@ -35,7 +35,8 @@ export class TestScene extends Phaser.Scene
         this.load.setPath('assets/sprites/spritesheets');
         this.load.spritesheet('hero','Bomberman.png',
             {frameWidth:16,frameHeight:24});
-        
+
+        this.load.setPath('assets/sprites/spritesheets/items');
         this.load.spritesheet('items','items.png',
             {frameWidth:16,frameHeight:16});
 
@@ -82,8 +83,6 @@ export class TestScene extends Phaser.Scene
         this.load.spritesheet('bomb','bomb.png',
             {frameWidth:16,frameHeight:16});
 
-        this.load.spritesheet('propene','Propene.png',
-            {frameWidth:16,frameHeight:24});
 
         //Import explosion sprites and separate in 3 animations
         this.load.spritesheet('fire','BombExplosion.png',
@@ -91,6 +90,11 @@ export class TestScene extends Phaser.Scene
         //Center
         //Middle
         //Tip
+
+        this.load.setPath('assets/sprites/spritesheets/enemies');
+        
+        this.load.spritesheet('propene','Propene.png',
+            {frameWidth:16,frameHeight:24});
 
         this.load.spritesheet('denkyun','denkyun.png',
             {frameWidth:16,frameHeight:16});
